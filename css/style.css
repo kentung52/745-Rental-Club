@@ -15725,10 +15725,10 @@ input[type="tel"]:focus,
 .bike-title .honda-plus {
   display: inline-block;
   color: #E60012;          /* Honda 經典廠色紅 */
-  font-size: 1.25em;        /* 放大到原本字體的 90%（約 2.025rem），存在感更強 */
+  font-size: 1.1em;        /* 放大到原本字體的 90%（約 2.025rem），存在感更強 */
   font-weight: 900;
   margin-left: -3px;        /* 符號變大後，左邊間距稍微加 3px 避免貼死 R */
   line-height: 1;
   vertical-align: top;
-  transform: translateY(-25px); /* 往上微調 25px，保持右上角上標的視覺層次 */
+  transform: translateY(-20px); /* 往上微調 25px，保持右上角上標的視覺層次 */
 }
