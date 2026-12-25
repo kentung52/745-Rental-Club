@@ -15710,3 +15710,25 @@ input[type="tel"]:focus,
 /* ============================================================
    NEW YEAR CAMPAIGN END
 ============================================================ */
+
+
+
+
+
+.bike-title {
+  display: block;          /* 改回 block，讓下方的「2025年式」正常換行 */
+  font-weight: 800;        /* 維持原本圖片中厚實的字重 */
+  color: #1a1a1a;
+  line-height: 1.2;
+}
+
+.bike-title .honda-plus {
+  display: inline-block;
+  color: #E60012;          /* Honda 經典廠色紅 */
+  font-size: 0.9em;        /* 放大到原本字體的 90%（約 2.025rem），存在感更強 */
+  font-weight: 900;
+  margin-left: -1px;        /* 符號變大後，左邊間距稍微加 1px 避免貼死 R */
+  line-height: 1;
+  vertical-align: top;
+  transform: translateY(-15px); /* 往上微調 4px，保持右上角上標的視覺層次 */
+}

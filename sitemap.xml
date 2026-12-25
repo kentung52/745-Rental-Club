@@ -17,10 +17,34 @@
 		<priority>0.80</priority>
 		<lastmod>2026-11-26T00:00:00+08:00</lastmod>
 	</url>
-	
+
 	<url>
-	<loc>https://745-rental-club.vercel.app/activity/dragon_boat_festival.html</loc> <!-- 端午節連假活動 -->
-		<priority>0.80</priority>
+	<loc>https://745-rental-club.vercel.app/activity/moon_festival.html</loc>  <!-- 中秋節活動 -->
+		<priority>0.70</priority>
+		<lastmod>2026-11-26T00:00:00+08:00</lastmod>
+	</url>
+
+	<url>
+	<loc>https://745-rental-club.vercel.app/activity/dragon_boat_festival.html</loc>  <!-- 端午節活動 -->
+		<priority>0.70</priority>
+		<lastmod>2026-11-26T00:00:00+08:00</lastmod>
+	</url>
+
+	<url>
+	<loc>https://745-rental-club.vercel.app/activity/circle.html</loc>  <!-- 環島節活動 -->
+		<priority>0.70</priority>
+		<lastmod>2026-11-26T00:00:00+08:00</lastmod>
+	</url>
+
+	<url>
+	<loc>https://745-rental-club.vercel.app/activity/labor_day.html</loc>  <!-- 勞動節活動 -->
+		<priority>0.70</priority>
+		<lastmod>2026-11-26T00:00:00+08:00</lastmod>
+	</url>
+
+	<url>
+	<loc>https://745-rental-club.vercel.app/activity/new_year_plan.html</loc>  <!-- 跨年活動 -->
+		<priority>0.70</priority>
 		<lastmod>2026-11-26T00:00:00+08:00</lastmod>
 	</url>
 	
@@ -317,37 +341,7 @@
 	<loc>https://745-rental-club.vercel.app/car_introduce/red_motor/gsx-r1000r.html</loc>  <!-- GSX-R1000R -->
 		<priority>0.70</priority>
 		<lastmod>2026-11-26T00:00:00+08:00</lastmod>
-	</url>
-
-	<url>
-	<loc>https://745-rental-club.vercel.app/activity/moon_festival.html</loc>  <!-- 中秋節活動 -->
-		<priority>0.70</priority>
-		<lastmod>2026-11-26T00:00:00+08:00</lastmod>
-	</url>
-
-	<url>
-	<loc>https://745-rental-club.vercel.app/activity/dragon_boat_festival.html</loc>  <!-- 端午節活動 -->
-		<priority>0.70</priority>
-		<lastmod>2026-11-26T00:00:00+08:00</lastmod>
-	</url>
-
-	<url>
-	<loc>https://745-rental-club.vercel.app/activity/circle.html</loc>  <!-- 環島節活動 -->
-		<priority>0.70</priority>
-		<lastmod>2026-11-26T00:00:00+08:00</lastmod>
-	</url>
-
-	<url>
-	<loc>https://745-rental-club.vercel.app/activity/labor_day.html</loc>  <!-- 勞動節活動 -->
-		<priority>0.70</priority>
-		<lastmod>2026-11-26T00:00:00+08:00</lastmod>
-	</url>
-
-	<url>
-	<loc>https://745-rental-club.vercel.app/activity/new_year_plan.html</loc>  <!-- 跨年活動 -->
-		<priority>0.70</priority>
-		<lastmod>2026-11-26T00:00:00+08:00</lastmod>
-	</url>
+	</url>	
 
 	<url>
 	<loc>https://745-rental-club.vercel.app/ship.html</loc>  <!-- 車輛託運 -->
