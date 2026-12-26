@@ -15732,3 +15732,519 @@ input[type="tel"]:focus,
   vertical-align: top;
   transform: translateY(-20px); /* 往上微調 25px，保持右上角上標的視覺層次 */
 }
+
+
+
+
+
+
+
+
+
+/* Lunar New Year — load after style.css. All selectors scoped to cny-page. */
+.cny-page.cny-theme {
+  --cny-red: #b91c2c;
+  --cny-deep: #780e19;
+  --cny-gold: #d5a347;
+  --cny-light: #f5d78e;
+  --cny-paper: #fff8eb;
+  --dbx-red-900: #780e19;
+  --dbx-red-800: #921321;
+  --dbx-red-700: #a71929;
+  --dbx-red-600: #b91c2c;
+  --dbx-gold-500: #d5a347;
+  --dbx-gold-400: #e8bf69;
+  --dbx-gold-300: #f5d78e;
+  --dbx-ink: #53201c;
+  --dbx-text: #69413a;
+  --dbx-bg: #fff8eb;
+  --dbx-panel: #fffdf6;
+  --dbx-border: #e8c98e;
+  --dbx-shadow: 0 14px 36px #780e1914;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 50% 0, #ffdb9c 0, transparent 38rem), repeating-linear-gradient(45deg, #d5a34709 0 1px, transparent 1px 24px), linear-gradient(#fff1d7, #fffaf0 45%, #f9e4c5);
+}
+.cny-page .cny-shell { width: min(1380px, calc(100% - 48px)); position: relative; z-index: 2; }
+.cny-page .cny-sky { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.cny-page .cny-confetti { position: absolute; inset: -100px 0 0; background-image: radial-gradient(ellipse, #d5a347 0 2px, transparent 3px), radial-gradient(ellipse, #b91c2c80 0 2px, transparent 3px); background-size: 137px 173px, 211px 257px; animation: cny-fall 18s linear infinite; opacity: .35; }
+@keyframes cny-fall { to { background-position: 137px 346px, -211px 514px; } }
+.cny-page .cny-firework { position: absolute; top: 90px; left: 8%; width: 6px; height: 6px; border-radius: 50%; color: #c28a29; background: currentColor; box-shadow: 0 -62px, 44px -44px, 62px 0, 44px 44px, 0 62px, -44px 44px, -62px 0, -44px -44px, 0 -35px #b91c2c, 35px 0 #b91c2c, 0 35px #b91c2c, -35px 0 #b91c2c; animation: cny-burst 5s ease-out infinite; }
+.cny-page .cny-firework:nth-of-type(2) { left: 90%; top: 390px; animation-delay: -2s; }
+.cny-page .cny-firework:nth-of-type(3) { left: 6%; top: 1050px; animation-delay: -3.5s; }
+@keyframes cny-burst { 0%, 100% { transform: scale(.15); opacity: 0; } 20% { opacity: .9; } 65% { transform: scale(1.65); opacity: 0; } 66% { opacity: 0; } }
+.cny-page .cny-lantern { position: absolute; top: 18px; width: 74px; height: 62px; border-radius: 42%; border: 2px solid #d5a347; background: repeating-linear-gradient(90deg, transparent 0 12px, #f5d78e55 13px 14px), radial-gradient(ellipse, #e13b32, #780e19); box-shadow: 0 8px 24px #780e1930; transform-origin: 50% -20px; animation: cny-sway 4s ease-in-out infinite alternate; }
+.cny-page .cny-lantern--left { left: 2%; }
+.cny-page .cny-lantern--right { right: 2%; animation-delay: -2s; }
+.cny-page .cny-lantern::before { content: ''; position: absolute; width: 2px; height: 22px; background: #a97724; left: 50%; bottom: 100%; }
+.cny-page .cny-lantern::after { content: ''; position: absolute; width: 18px; height: 28px; top: 100%; left: calc(50% - 9px); background: repeating-linear-gradient(90deg, #d5a347 0 2px, transparent 2px 4px); border-top: 5px solid #a97724; }
+@keyframes cny-sway { from { transform: rotate(-8deg); } to { transform: rotate(8deg); } }
+.cny-page .cny-hero { position: relative; overflow: hidden; padding: clamp(20px, 4vw, 54px); border: 2px solid var(--cny-gold); border-radius: 28px; background: radial-gradient(ellipse at 85% 20%, #dc3b32, transparent 55%), linear-gradient(135deg, #780e19, #a71929 60%, #650913); box-shadow: 0 18px 45px #780e1933; }
+.cny-page .cny-hero__panel { background: transparent; border: 0; box-shadow: none; padding: clamp(12px, 2vw, 30px); }
+.cny-page .cny-hero__bg-shape { background: radial-gradient(circle, #f5d78e25, transparent 70%); }
+.cny-page .cny-title { color: #ffe3a0; text-shadow: 0 3px 0 #650913; }
+.cny-page .cny-subtitle { color: #fff4df; line-height: 1.9; }
+.cny-page .cny-kicker, .cny-page .cny-chip { background: #fff3d8; color: #921321; border: 1px solid #d5a347; }
+.cny-page .cny-couplet { position: absolute; top: 16%; writing-mode: vertical-rl; letter-spacing: .25em; padding: 12px 5px; color: #ffe3a0; background: #921321; border: 1px solid #d5a347; font-family: serif; font-weight: 700; font-size: 15px; z-index: 3; pointer-events: none; }
+.cny-page .cny-couplet--left { left: 5px; }
+.cny-page .cny-couplet--right { right: 5px; }
+.cny-page .cny-emblem { position: relative; width: min(100%, 390px); aspect-ratio: 1; margin: auto; padding: 8px; }
+.cny-page .cny-emblem__ring { position: absolute; inset: 0; border-radius: 50%; border: 3px double #ffe3a0; box-shadow: 0 0 35px #f5d78e55; background: #780e19; }
+.cny-page .cny-emblem__media { position: relative; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; background: #780e19; }
+.cny-page .cny-emblem__image { display: block; width: 100%; height: 100%; object-fit: contain; }
+.cny-page .cny-section__head h2 { color: var(--cny-deep); }
+.cny-page .cny-section__head p { color: #69413a; }
+.cny-page :is(.cny-offer-card, .cny-insurance, .cny-gear-promo, .cny-delivery-promo, .cny-budget__panel, .cny-type-card, .cny-faq__item, .cny-gallery-window) { background: linear-gradient(145deg, #fffdf6, #fff3df); border: 1px solid #e8c98e; box-shadow: var(--dbx-shadow); }
+.cny-page .cny-offer-card { position: relative; overflow: hidden; }
+.cny-page .cny-offer-card::after { content: '福'; position: absolute; right: 12px; top: 12px; width: 30px; height: 30px; display: grid; place-items: center; background: #b91c2c; color: #ffe3a0; border: 1px solid #d5a347; transform: rotate(12deg); font-family: serif; pointer-events: none; }
+.cny-page .cny-offer-card__label { padding-right: 38px; }
+.cny-page .cny-offer-card--primary { background: linear-gradient(135deg, #780e19, #b91c2c); }
+.cny-page .cny-offer-card--primary :is(h3,p,.cny-offer-card__label) { color: #fff0ce; }
+.cny-page .cny-cover { padding: clamp(10px, 2vw, 24px); background: linear-gradient(135deg, #780e19, #b91c2c); border: 2px solid #d5a347; border-radius: 24px; }
+.cny-page .cny-cover .cny-dm-showcase__frame { padding: 8px; background: linear-gradient(135deg, #a97724, #ffe3a0, #a97724); border-radius: 16px; }
+.cny-page .cny-cover__media { overflow: hidden; border-radius: 10px; }
+.cny-page .cny-cover__media img { display: block; width: 100%; height: auto; }
+.cny-page .cny-dm-showcase__badge { position: relative; inset: auto; display: table; margin: 0 0 8px auto; color: #fff0ce; background: #780e19; }
+.cny-page .cny-dm-showcase__side-mark { display: none; }
+.cny-page .cny-dm-showcase__line { background: linear-gradient(90deg, transparent, #ffe3a0, transparent); }
+.cny-page .cny-insurance__panel { background: radial-gradient(circle, #b91c2c, #780e19); }
+.cny-page .cny-insurance__seal { color: #ffe3a0; border-color: #d5a347; }
+.cny-page .cny-delivery-promo__icon { background: #b91c2c; color: #ffe3a0; }
+.cny-page :is(.cny-gear-promo__tags span,.cny-delivery-promo__notes span) { background: #fff1d5; color: #921321; border-color: #e8c98e; }
+.cny-page .cny-budget__select { background: #fffdf6; color: #53201c; border-color: #d5a347; width: 100%; min-width: 0; }
+.cny-page .cny-budget__choice { background: #fffaf0; border-color: #e8c98e; }
+.cny-page .cny-budget__choice:has(input:checked) { background: #ffecd0; border-color: #b91c2c; box-shadow: 0 0 0 1px #b91c2c; }
+.cny-page .cny-budget__choice input { accent-color: #b91c2c; }
+.cny-page .cny-budget__panel--result { background: linear-gradient(145deg, #780e19, #a71929); color: #fff0ce; }
+.cny-page .cny-budget__panel--result :is(h3,.cny-budget__eyebrow) { color: #ffe3a0; }
+.cny-page .cny-budget__panel--result :is(.cny-budget__summaryItem,.cny-budget__breakdown,.cny-budget__featured) { background: #fff8eb; color: #53201c; border-color: #d5a347; }
+.cny-page .cny-budget__panel--result :is(.cny-budget__summaryItem span,.cny-budget__breakdownRow span,.cny-budget__featured p) { color: #69413a; }
+.cny-page .cny-budget__panel--result :is(.cny-budget__summaryItem strong,.cny-budget__breakdownRow strong,.cny-budget__featured h4) { color: #921321; }
+.cny-page :is(.cny-mid-cta,.cny-cta) { position: relative; background: radial-gradient(ellipse at top right, #d33a32, transparent 60%), linear-gradient(135deg, #780e19, #a71929); border: 2px solid #d5a347; }
+.cny-page :is(.cny-mid-cta,.cny-cta) :is(h2,p) { color: #fff0ce; }
+.cny-page .cny-mid-cta__btn--primary { background: #f5d78e; color: #780e19; }
+.cny-page .cny-mid-cta__btn--ghost { border-color: #f5d78e; color: #fff0ce; }
+.cny-page .cny-contact-card { background: #fff8eb; border-color: #d5a347; }
+.cny-page .cny-contact-card :is(span,a) { color: #780e19; }
+.cny-page .cny-gallery__arrow { background: #780e19; color: #ffe3a0; border-color: #d5a347; }
+.cny-page .cny-gallery__dots button.is-active { background: #b91c2c; }
+.cny-page .cny-faq__item[open] { border-color: #d5a347; }
+.cny-page .cny-reveal { opacity: 1; transform: none; }
+.cny-page :is(a,button,input,select,summary):focus-visible { outline: 3px solid #b97816; outline-offset: 3px; }
+/* Mahjong and firecracker decorations, isolated from interactive content. */
+.cny-page .cny-mid-cta::after { content: '發'; position: absolute; right: 18px; top: 18px; width: 38px; height: 48px; display: grid; place-items: center; background: #fff8eb; color: #17613c; border-radius: 5px; border-bottom: 6px solid #17613c; box-shadow: 2px 3px 0 #d5a347; font: bold 25px serif; transform: rotate(12deg); pointer-events: none; }
+.cny-page .cny-hero::after { content: ''; position: absolute; right: 48px; bottom: 12px; width: 48px; height: 18px; border: 2px solid #d5a347; border-radius: 3px; background: repeating-linear-gradient(90deg, #b91c2c 0 10px, #f5d78e 10px 12px); transform: rotate(-25deg); pointer-events: none; }
+@media (max-width: 991px) {
+  .cny-page .cny-hero__panel, .cny-page .cny-budget { grid-template-columns: minmax(0,1fr); }
+  .cny-page .cny-hero__panel-side { min-width: 0; }
+  .cny-page .cny-emblem { width: min(100%, 280px); }
+}
+@media (max-width: 575px) {
+  .cny-page .cny-shell { width: calc(100% - 24px); padding-top: 30px; padding-bottom: 48px; }
+  .cny-page .cny-section { padding-top: 44px; }
+  .cny-page .cny-hero { padding: 20px 14px; border-radius: 18px; }
+  .cny-page .cny-hero__panel { padding: 8px 0; }
+  .cny-page .cny-couplet, .cny-page .cny-hero::after { display: none; }
+  .cny-page .cny-title { font-size: clamp(1.9rem, 8vw, 2.5rem); }
+  .cny-page .cny-subtitle { font-size: 1rem; }
+  .cny-page .cny-section__head h2 { font-size: 1.65rem; }
+  .cny-page :is(.cny-offer-grid,.cny-type-grid,.cny-insurance,.cny-gear-promo,.cny-delivery-promo,.cny-cta) { grid-template-columns: minmax(0,1fr); }
+  .cny-page :is(.cny-budget__panel,.cny-insurance,.cny-gear-promo,.cny-delivery-promo) { padding: 18px; min-width: 0; }
+  .cny-page .cny-budget__choice { min-width: 0; overflow-wrap: anywhere; }
+  .cny-page .cny-mid-cta::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cny-page :is(.cny-confetti,.cny-firework,.cny-lantern) { animation: none; }
+  .cny-page .cny-firework { opacity: .25; }
+  .cny-page .cny-reveal { transition: none; }
+}
+
+
+
+/* =========================
+   Lunar New Year refine v2
+   紅包 / 金幣飄落 + 方框裝飾
+========================= */
+
+/* 關掉原本像雪花 / 煙火的背景 */
+.cny-page .cny-confetti,
+.cny-page .cny-firework {
+  display: none !important;
+}
+
+/* 背景層 */
+.cny-page .cny-sky {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cny-page .cny-particle-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.cny-page .cny-shell {
+  position: relative;
+  z-index: 2;
+}
+
+/* 燈籠保留 */
+.cny-page .cny-lantern {
+  z-index: 1;
+}
+
+/* 飄落物件 */
+.cny-page .cny-drop {
+  position: absolute;
+  top: -18vh;
+  left: calc(var(--left, 50) * 1%);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: cny-drop-fall var(--duration, 14s) linear infinite;
+  animation-delay: var(--delay, 0s);
+  transform: translate3d(0, -18vh, 0) rotate(0deg);
+  filter: drop-shadow(0 10px 14px rgba(120, 14, 25, 0.12));
+}
+
+@keyframes cny-drop-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -18vh, 0) rotate(0deg);
+  }
+  8% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift, 0px), 115vh, 0) rotate(var(--spin, 0deg));
+  }
+}
+
+/* 紅包 */
+.cny-page .cny-drop--packet {
+  width: var(--w, 58px);
+  height: var(--h, 74px);
+  border-radius: 10px 10px 14px 14px;
+  background: linear-gradient(180deg, #ef5a48 0%, #cc1f2d 45%, #9f0f1c 100%);
+  border: 1px solid #f7dc95;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -2px 8px rgba(120, 14, 25, 0.18);
+}
+
+.cny-page .cny-drop--packet::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(247, 220, 149, 0.5);
+  border-radius: 8px 8px 12px 12px;
+}
+
+.cny-page .cny-packet__flap {
+  position: absolute;
+  top: 0;
+  left: 7px;
+  right: 7px;
+  height: 18px;
+  background: linear-gradient(180deg, #ff7a60 0%, #d8222f 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  border-bottom: 1px solid rgba(247, 220, 149, 0.85);
+}
+
+.cny-page .cny-packet__seal {
+  position: absolute;
+  top: 28px;
+  left: 50%;
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fff2bf 0%, #e7b54e 55%, #af7416 100%);
+  border: 1px solid #f8e2a4;
+  color: #9d1521;
+  font: 700 13px/1 "Noto Serif TC", serif;
+  box-shadow: 0 2px 6px rgba(120, 14, 25, 0.18);
+}
+
+.cny-page .cny-packet__line {
+  position: absolute;
+  left: 11px;
+  right: 11px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #f7dc95, transparent);
+  opacity: 0.95;
+}
+
+.cny-page .cny-packet__line--top {
+  top: 22px;
+}
+
+.cny-page .cny-packet__line--bottom {
+  bottom: 12px;
+}
+
+/* 金幣 */
+.cny-page .cny-drop--coin {
+  width: var(--size, 38px);
+  height: var(--size, 38px);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 30% 30%, #fff6cf 0%, #f1c969 38%, #d39a2f 62%, #9b6410 100%);
+  border: 1px solid #f7dc95;
+  box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.35), inset 0 -2px 5px rgba(120, 14, 25, 0.14);
+}
+
+.cny-page .cny-coin__inner {
+  width: 42%;
+  height: 42%;
+  display: grid;
+  place-items: center;
+  border: 2px solid #8d6115;
+  background: rgba(255, 248, 211, 0.55);
+  color: #8f1722;
+  font: 700 11px/1 "Noto Serif TC", serif;
+}
+
+/* 主要方框裝飾 */
+.cny-page .cny-festive-box {
+  position: relative;
+  overflow: visible;
+  isolation: isolate;
+}
+
+.cny-page .cny-box-accent {
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* 春聯 */
+.cny-page .cny-box-accent--couplet {
+  min-height: 88px;
+  padding: 12px 6px;
+  writing-mode: vertical-rl;
+  letter-spacing: 0.22em;
+  background: linear-gradient(180deg, #c81d2c 0%, #8e0c16 100%);
+  border: 1px solid #d5a347;
+  border-radius: 6px;
+  color: #ffe9ab;
+  font: 700 14px/1.2 "Noto Serif TC", serif;
+  box-shadow: 0 12px 20px rgba(120, 14, 25, 0.12);
+}
+
+.cny-page .cny-box-accent--couplet::before,
+.cny-page .cny-box-accent--couplet::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: #f5d78e;
+  box-shadow: 0 0 8px rgba(245, 215, 142, 0.55);
+}
+
+.cny-page .cny-box-accent--couplet::before {
+  top: 6px;
+}
+
+.cny-page .cny-box-accent--couplet::after {
+  bottom: 6px;
+}
+
+/* 鞭炮 */
+.cny-page .cny-box-accent--firecracker {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  filter: drop-shadow(0 10px 18px rgba(120, 14, 25, 0.14));
+}
+
+.cny-page .cny-box-accent--firecracker span {
+  position: relative;
+  display: block;
+  width: 14px;
+  height: 38px;
+  border-radius: 5px;
+  border: 1px solid #f6d98b;
+  background: linear-gradient(180deg, #f15b49 0%, #cb1d2c 45%, #980e1a 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.cny-page .cny-box-accent--firecracker span:nth-child(1) {
+  height: 42px;
+  transform: rotate(-16deg);
+}
+
+.cny-page .cny-box-accent--firecracker span:nth-child(2) {
+  height: 38px;
+  transform: rotate(-8deg);
+}
+
+.cny-page .cny-box-accent--firecracker span:nth-child(3) {
+  height: 40px;
+  transform: rotate(4deg);
+}
+
+.cny-page .cny-box-accent--firecracker span:nth-child(4) {
+  height: 36px;
+  transform: rotate(12deg);
+}
+
+.cny-page .cny-box-accent--firecracker span::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  top: 5px;
+  height: 4px;
+  border-radius: 3px;
+  background: #f6de9f;
+  box-shadow: 0 10px 0 #f6de9f, 0 20px 0 #f6de9f;
+}
+
+.cny-page .cny-box-accent--firecracker i {
+  position: absolute;
+  top: -12px;
+  right: 4px;
+  width: 26px;
+  height: 26px;
+  border-top: 2px solid #f6de9f;
+  border-right: 2px solid transparent;
+  border-radius: 50%;
+  transform: rotate(16deg);
+}
+
+.cny-page .cny-box-accent--firecracker i::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  right: -4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff9d7 0 22%, #ffd35e 23% 56%, transparent 57%);
+  box-shadow: 0 0 14px rgba(255, 211, 94, 0.9);
+  animation: cny-spark 1.2s ease-in-out infinite;
+}
+
+@keyframes cny-spark {
+  0%, 100% {
+    transform: scale(0.72);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+/* 裝飾位置 */
+.cny-page .cny-box-accent--tr {
+  top: -18px;
+  right: 24px;
+}
+
+.cny-page .cny-box-accent--tl {
+  top: -18px;
+  left: 24px;
+}
+
+.cny-page .cny-box-accent--br {
+  right: 26px;
+  bottom: -20px;
+}
+
+.cny-page .cny-box-accent--bl {
+  left: 24px;
+  bottom: -20px;
+}
+
+/* Hero 原本那個不像鞭炮的圖案關掉 */
+.cny-page .cny-hero::after {
+  content: none !important;
+}
+
+/* 讓裝飾更自然地貼近邊框 */
+.cny-page .cny-gear-promo,
+.cny-page .cny-insurance,
+.cny-page .cny-delivery-promo,
+.cny-page .cny-budget,
+.cny-page .cny-gallery-window,
+.cny-page .cny-faq,
+.cny-page .cny-cta,
+.cny-page .cny-mid-cta,
+.cny-page .cny-cover,
+.cny-page .cny-type-grid,
+.cny-page .cny-hero {
+  position: relative;
+  overflow: visible;
+}
+
+/* 你原本保留的麻將牌裝飾可以繼續保留 */
+.cny-page .cny-mid-cta::after {
+  z-index: 3;
+}
+
+/* 手機版微調 */
+@media (max-width: 991.98px) {
+  .cny-page .cny-box-accent--couplet {
+    min-height: 76px;
+    padding: 10px 5px;
+    font-size: 13px;
+  }
+
+  .cny-page .cny-box-accent--firecracker {
+    transform: scale(0.9);
+    transform-origin: center;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .cny-page .cny-box-accent--tr,
+  .cny-page .cny-box-accent--tl {
+    top: -14px;
+  }
+
+  .cny-page .cny-box-accent--br,
+  .cny-page .cny-box-accent--bl {
+    bottom: -16px;
+  }
+
+  .cny-page .cny-box-accent--tr,
+  .cny-page .cny-box-accent--br {
+    right: 14px;
+  }
+
+  .cny-page .cny-box-accent--tl,
+  .cny-page .cny-box-accent--bl {
+    left: 14px;
+  }
+
+  .cny-page .cny-box-accent--couplet {
+    min-height: 68px;
+    font-size: 12px;
+  }
+
+  .cny-page .cny-box-accent--firecracker {
+    transform: scale(0.78);
+  }
+}
+
+/* 減少動畫模式 */
+@media (prefers-reduced-motion: reduce) {
+  .cny-page .cny-drop,
+  .cny-page .cny-lantern,
+  .cny-page .cny-box-accent--firecracker i::after {
+    animation: none !important;
+  }
+
+  .cny-page .cny-drop {
+    opacity: 0.3;
+  }
+}

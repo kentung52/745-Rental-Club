@@ -1520,3 +1520,83 @@ document.addEventListener('DOMContentLoaded', () => {
     observer.observe(section);
   });
 })();
+
+
+
+
+
+
+document.addEventListener('DOMContentLoaded', () => {
+  const cnyPage = document.querySelector('.cny-page');
+  if (!cnyPage) return;
+
+  const sky = cnyPage.querySelector('.cny-sky');
+  let particleLayer = document.getElementById('cnyParticleLayer');
+
+  if (sky && !particleLayer) {
+    particleLayer = document.createElement('div');
+    particleLayer.className = 'cny-particle-layer';
+    particleLayer.id = 'cnyParticleLayer';
+    sky.appendChild(particleLayer);
+  }
+
+  if (particleLayer && !particleLayer.children.length) {
+    const total = window.innerWidth <= 767 ? 10 : 18;
+
+    const createPacket = () => {
+      const packet = document.createElement('span');
+      const width = 48 + Math.random() * 20;
+      packet.className = 'cny-drop cny-drop--packet';
+      packet.style.setProperty('--left', (Math.random() * 100).toFixed(2));
+      packet.style.setProperty('--duration', `${(10 + Math.random() * 7).toFixed(2)}s`);
+      packet.style.setProperty('--delay', `${(-Math.random() * 16).toFixed(2)}s`);
+      packet.style.setProperty('--drift', `${(Math.random() * 180 - 90).toFixed(0)}px`);
+      packet.style.setProperty('--spin', `${(Math.random() * 220 - 110).toFixed(0)}deg`);
+      packet.style.setProperty('--w', `${width.toFixed(0)}px`);
+      packet.style.setProperty('--h', `${(width * 1.26).toFixed(0)}px`);
+      packet.innerHTML = '<span class="cny-packet__flap"></span><span class="cny-packet__seal">福</span><span class="cny-packet__line cny-packet__line--top"></span><span class="cny-packet__line cny-packet__line--bottom"></span>';
+      return packet;
+    };
+
+    const createCoin = () => {
+      const coin = document.createElement('span');
+      const size = 28 + Math.random() * 18;
+      coin.className = 'cny-drop cny-drop--coin';
+      coin.style.setProperty('--left', (Math.random() * 100).toFixed(2));
+      coin.style.setProperty('--duration', `${(8 + Math.random() * 6).toFixed(2)}s`);
+      coin.style.setProperty('--delay', `${(-Math.random() * 14).toFixed(2)}s`);
+      coin.style.setProperty('--drift', `${(Math.random() * 150 - 75).toFixed(0)}px`);
+      coin.style.setProperty('--spin', `${(Math.random() * 260 - 130).toFixed(0)}deg`);
+      coin.style.setProperty('--size', `${size.toFixed(0)}px`);
+      coin.innerHTML = '<span class="cny-coin__inner">財</span>';
+      return coin;
+    };
+
+    for (let i = 0; i < total; i++) {
+      const node = i % 3 === 0 ? createCoin() : createPacket();
+      particleLayer.appendChild(node);
+    }
+  }
+
+  const festiveBoxes = cnyPage.querySelectorAll('.cny-festive-box');
+  const firePositions = ['tr', 'br', 'tl', 'tr', 'br', 'tl'];
+  const coupletPositions = ['bl', 'tl', 'br', 'bl', 'tl', 'br'];
+  const coupletWords = ['迎春', '納福', '吉祥', '好運', '發財', '平安'];
+
+  festiveBoxes.forEach((box, index) => {
+    if (box.querySelector('.cny-box-accent')) return;
+
+    const firecracker = document.createElement('span');
+    firecracker.className = `cny-box-accent cny-box-accent--firecracker cny-box-accent--${firePositions[index % firePositions.length]}`;
+    firecracker.setAttribute('aria-hidden', 'true');
+    firecracker.innerHTML = '<span></span><span></span><span></span><span></span><i></i>';
+
+    const couplet = document.createElement('span');
+    couplet.className = `cny-box-accent cny-box-accent--couplet cny-box-accent--${coupletPositions[index % coupletPositions.length]}`;
+    couplet.setAttribute('aria-hidden', 'true');
+    couplet.textContent = coupletWords[index % coupletWords.length];
+
+    box.appendChild(firecracker);
+    box.appendChild(couplet);
+  });
+});
