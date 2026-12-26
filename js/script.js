@@ -1110,7 +1110,17 @@ document.addEventListener('DOMContentLoaded', () => {
         insuranceAvailable: { business: true, roadside: true },
         image: "/images/car_introduce/red_car/xsr900/1.jpg",
         link: "/car_introduce/red_motor/xsr900.html"
-      }
+      },
+      {
+        id: "r13",
+        name: "Honda CB1000R",
+        pricePerDay: 3500,
+        weekdayPrice: 1900,
+        insurance: { business: 500, roadside: 500 },
+        insuranceAvailable: { business: true, roadside: true },
+        image: "/images/car_introduce/red_car/cb1000r/1.jpg",
+        link: "/car_introduce/red_motor/cb1000r.html"
+      },
     ],
     sports: [
       {
